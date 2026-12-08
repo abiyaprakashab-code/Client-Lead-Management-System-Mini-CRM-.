@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple and secure client lead management dashboard.">
+  <title>LeadFlow | Mini CRM</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">LF</div><p class="eyebrow">FUTURE INTERNS · TASK 02</p>
+      <h1>Welcome back</h1><p class="muted">Sign in to manage your client pipeline.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" placeholder="admin@example.com" required></label>
+        <label>Password<input id="loginPassword" type="password" placeholder="Your password" required></label>
+        <button class="primary full" type="submit">Sign in <span>→</span></button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <p class="hint">Initial credentials are configured in your <code>.env</code> file.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">LF</div><span>LeadFlow</span></div>
+      <p class="side-label">WORKSPACE</p><a class="nav active" href="#">▦ <span>Overview</span></a>
+      <a class="nav" href="#leads">♧ <span>All leads</span></a>
+      <div class="sidebar-bottom"><div class="avatar" id="avatar">A</div><div><strong id="adminName">Admin</strong><small>Administrator</small></div><button id="logoutBtn" class="logout">↗</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">MONDAY · YOUR WORKSPACE</p><h1>Good work starts with good follow-up.</h1></div><button id="addLeadTop" class="primary">＋ Add new lead</button></header>
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon blue">♧</span><p>Total leads</p><strong id="totalCount">0</strong><small>All contacts in your pipeline</small></article>
+        <article class="stat-card"><span class="stat-icon amber">✳</span><p>New leads</p><strong id="newCount">0</strong><small>Waiting for first contact</small></article>
+        <article class="stat-card"><span class="stat-icon violet">↗</span><p>Contacted</p><strong id="contactedCount">0</strong><small>Conversations started</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Converted</p><strong id="convertedCount">0</strong><small>Won opportunities</small></article>
+      </section>
+      <section class="panel" id="leads">
+        <div class="panel-head"><div><p class="eyebrow">YOUR PIPELINE</p><h2>Lead directory</h2></div><div class="filters"><input id="searchInput" type="search" placeholder="⌕ Search leads..."><select id="statusFilter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Converted</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>COMPANY</th><th>SOURCE</th><th>STATUS</th><th>ADDED</th><th></th></tr></thead><tbody id="leadRows"></tbody></table></div>
+        <div id="emptyState" class="empty hidden"><div>♧</div><h3>No leads found</h3><p>Add your first lead or change the search filters.</p><button id="emptyAdd" class="secondary">＋ Add a lead</button></div>
+      </section>
+      <p class="footer-note">LeadFlow Mini CRM · Built for Future Interns Task 2</p>
+    </main>
+  </div>
+
+  <div id="leadModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><p class="eyebrow">CONTACT DETAILS</p><h2 id="modalTitle">Add a lead</h2></div><button class="close" data-close="leadModal">×</button></div>
+    <form id="leadForm"><input type="hidden" id="leadId">
+      <div class="form-grid"><label>Full name *<input id="leadName" required placeholder="e.g. Alex Morgan"></label><label>Email address *<input id="leadEmail" type="email" required placeholder="alex@company.com"></label><label>Phone<input id="leadPhone" placeholder="+91 98765 43210"></label><label>Company<input id="leadCompany" placeholder="Company name"></label><label>Lead source<select id="leadSource"><option>Website</option><option>Referral</option><option>Social media</option><option>Advertisement</option><option>Other</option></select></label><label>Status<select id="leadStatus"><option>New</option><option>Contacted</option><option>Converted</option></select></label></div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="leadModal">Cancel</button><button type="submit" class="primary">Save lead</button></div>
+    </form>
+  </div></div>
+
+  <div id="detailModal" class="modal hidden"><div class="modal-card detail-card"><div class="modal-head"><div><p class="eyebrow">LEAD WORKSPACE</p><h2 id="detailName">Lead details</h2><p id="detailEmail" class="muted"></p></div><button class="close" data-close="detailModal">×</button></div>
+    <div class="detail-grid"><section><h3>Notes</h3><form id="noteForm" class="inline-form"><input id="noteText" placeholder="Add a note..." required><button class="primary">Add</button></form><div id="notesList" class="activity-list"></div></section>
+    <section><h3>Follow-ups</h3><form id="followForm" class="follow-form"><input id="followText" placeholder="What needs to be done?" required><input id="followDate" type="date" required><button class="primary">Schedule</button></form><div id="followList" class="activity-list"></div></section></div>
+  </div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
