@@ -1,59 +1,85 @@
-# FUTURE_FS_02 — LeadFlow Client Lead Management System
+# FUTURE_FS_02 – Client Lead Management System (Mini CRM)
 
-A full-stack Mini CRM built for the Future Interns Full Stack Web Development Task 2.
+## About the Project
+This project is a Mini Customer Relationship Management (CRM) system developed as part of the Future Interns Full Stack Development Internship – Task 2.
+
+It helps manage customer leads, track their progress, add notes, and schedule follow-up activities.
 
 ## Features
-- Admin authentication with hashed passwords and JWT sessions
-- Create, read, update, and delete client leads
-- Lead details: name, email, phone, company, source, and status
-- Status workflow: New, Contacted, Converted
-- Notes and dated follow-ups for each lead
-- Mark follow-ups as completed
-- Dashboard statistics, search, and status filtering
-- MongoDB persistence and API validation
+- Admin login
+- Add and manage customer leads
+- View and update lead details
+- Track lead status:
+  - New
+  - Contacted
+  - Converted
+- Add notes to leads
+- Schedule follow-up activities
+- Store data using MongoDB
+- REST API using Node.js and Express
 
-## Technology
-HTML, CSS, JavaScript, Node.js, Express, MongoDB, Mongoose, bcryptjs, JSON Web Tokens.
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- MongoDB
 
-## Requirements
-- Node.js 18 or later
-- MongoDB Community Server running locally, or a MongoDB Atlas connection string
+## Installation and Setup
 
-## Setup
-1. Open this folder in VS Code.
-2. Install dependencies:
+1. Clone this repository:
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
+
+2. Open the project folder:
+   ```bash
+   cd FUTURE_FS_02
+   ```
+
+3. Install dependencies:
    ```bash
    npm install
    ```
-3. Copy `.env.example` to `.env`.
-4. Edit `.env` and set your MongoDB connection string, a long random `JWT_SECRET`, and a private admin email/password.
-5. Start MongoDB if using a local database.
+
+4. Create a `.env` file in the project root and configure:
+   ```env
+   PORT=5000
+   MONGODB_URI=mongodb://127.0.0.1:27017/future_fs_02_crm
+   JWT_SECRET=your_secret_key
+   ADMIN_NAME=CRM Administrator
+   ADMIN_EMAIL=admin@example.com
+   ADMIN_PASSWORD=your_admin_password
+   ```
+
+5. Make sure MongoDB is installed and running.
+
 6. Start the application:
    ```bash
-   npm start
+   npm run dev
    ```
-7. Open `http://localhost:5000`.
 
-The first startup creates the admin account using `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` from `.env`. Change the sample password before using the application.
+7. Open in your browser:
+   `http://localhost:5000`
 
-## API overview
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/login` | Admin login |
-| GET | `/api/leads` | List/search/filter leads |
-| POST | `/api/leads` | Create lead |
-| PUT | `/api/leads/:id` | Update lead |
-| DELETE | `/api/leads/:id` | Delete lead |
-| POST | `/api/leads/:id/notes` | Add note |
-| POST | `/api/leads/:id/followups` | Add follow-up |
-| PATCH | `/api/leads/:id/followups/:followUpId` | Complete follow-up |
-| GET | `/api/stats` | Dashboard counts |
-| GET | `/api/health` | Health check |
+## Project Structure
+```text
+FUTURE_FS_02/
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── server.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
 
-All lead and statistics routes require `Authorization: Bearer <token>`.
+## Internship
+**Program:** Future Interns – Full Stack Development Internship  
+**Task:** FUTURE_FS_02 – Client Lead Management System (Mini CRM)
 
-## GitHub
-Create a public repository named **FUTURE_FS_02** and upload the contents of this folder. Do not upload `.env` or `node_modules`.
-
-## Important
-This project is supplied as a ready-to-run starter deliverable. Before submitting, run it locally, test the workflows, take your own screenshots, and replace the sample admin credentials. The app requires a running MongoDB database.
+## Note
+This is an educational internship project.
